@@ -1,0 +1,723 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid — International Motorsport Championships 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0B1114;
+  --panel:#121A1F;
+  --panel-2:#162027;
+  --line:#22303A;
+  --line-2:#2E4150;
+  --ink:#E6EEF2;
+  --ink-2:#93A7B4;
+  --ink-3:#5F7484;
+
+  --openwheel:#B026FF;
+  --endurance:#FF3B30;
+  --rally:#FFB300;
+  --gt:#00E07A;
+  --stock:#22A9FF;
+
+  --accent:var(--openwheel);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"IBM Plex Sans",system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- shell ---------- */
+.wrap{max-width:1440px;margin:0 auto;padding:0 20px 80px}
+
+header.top{
+  padding:34px 0 22px;
+  border-bottom:1px solid var(--line);
+  margin-bottom:0;
+}
+.eyebrow{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--ink-3);
+  display:flex;gap:14px;flex-wrap:wrap;align-items:center;
+}
+.eyebrow .live{
+  display:inline-flex;align-items:center;gap:7px;color:var(--ink-2);
+}
+.eyebrow .dot{
+  width:6px;height:6px;border-radius:50%;background:var(--gt);
+  box-shadow:0 0 0 3px rgba(0,224,122,.15);
+}
+h1{
+  font-family:"Archivo",sans-serif;
+  font-variation-settings:"wdth" 118,"wght" 800;
+  font-size:clamp(38px,6.4vw,74px);
+  line-height:.93;
+  letter-spacing:-.015em;
+  text-transform:uppercase;
+  margin:14px 0 10px;
+}
+h1 em{font-style:normal;color:var(--ink-3)}
+.lede{max-width:60ch;color:var(--ink-2);font-size:15.5px;margin:0}
+
+/* ---------- filters ---------- */
+.filters{
+  display:flex;gap:8px;flex-wrap:wrap;
+  padding:18px 0;
+  border-bottom:1px solid var(--line);
+}
+.chip{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  padding:7px 13px;
+  background:transparent;
+  border:1px solid var(--line-2);
+  color:var(--ink-2);
+  cursor:pointer;
+  border-radius:2px;
+  transition:.15s;
+}
+.chip:hover{border-color:var(--ink-3);color:var(--ink)}
+.chip[aria-pressed="true"]{
+  background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600;
+}
+.chip .swatch{
+  display:inline-block;width:7px;height:7px;margin-right:7px;
+  vertical-align:middle;border-radius:1px;
+}
+
+/* ---------- layout ---------- */
+.grid{
+  display:grid;
+  grid-template-columns:352px minmax(0,1fr);
+  gap:0;
+  border-left:1px solid var(--line);
+  border-right:1px solid var(--line);
+}
+
+/* ---------- timing tower ---------- */
+.tower{
+  border-right:1px solid var(--line);
+  background:linear-gradient(180deg,var(--panel) 0%,rgba(18,26,31,.4) 100%);
+  max-height:76vh;overflow-y:auto;
+  scrollbar-width:thin;scrollbar-color:var(--line-2) transparent;
+}
+.tower::-webkit-scrollbar{width:8px}
+.tower::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+
+.tower-head{
+  position:sticky;top:0;z-index:5;
+  background:var(--bg);
+  padding:11px 16px;
+  border-bottom:1px solid var(--line);
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-3);
+  display:flex;justify-content:space-between;
+}
+
+.row{
+  display:grid;
+  grid-template-columns:30px 1fr auto;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  padding:12px 16px 12px 0;
+  background:transparent;
+  border:0;border-bottom:1px solid var(--line);
+  border-left:3px solid transparent;
+  color:inherit;text-align:left;cursor:pointer;
+  font:inherit;
+  transition:background .13s,border-color .13s;
+}
+.row:hover{background:var(--panel-2)}
+.row[aria-selected="true"]{
+  background:var(--panel-2);
+  border-left-color:var(--rowcolor);
+}
+.row .idx{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:11px;color:var(--ink-3);
+  text-align:right;padding-left:10px;
+}
+.row[aria-selected="true"] .idx{color:var(--rowcolor)}
+.row .nm{
+  font-family:"Archivo",sans-serif;
+  font-variation-settings:"wdth" 108,"wght" 650;
+  font-size:14.5px;letter-spacing:.005em;
+  text-transform:uppercase;line-height:1.2;
+}
+.row .sub{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10px;letter-spacing:.09em;color:var(--ink-3);
+  text-transform:uppercase;margin-top:3px;
+}
+.row .tag{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:9.5px;letter-spacing:.1em;
+  color:var(--rowcolor);
+  border:1px solid;border-color:color-mix(in srgb,var(--rowcolor) 45%,transparent);
+  padding:2px 6px;border-radius:2px;white-space:nowrap;
+}
+
+/* ---------- dossier ---------- */
+.dossier{padding:0;min-width:0;max-height:76vh;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-2) transparent}
+.dossier::-webkit-scrollbar{width:8px}
+.dossier::-webkit-scrollbar-thumb{background:var(--line-2);border-radius:4px}
+
+.d-head{
+  padding:26px 30px 22px;
+  border-bottom:1px solid var(--line);
+  background:
+    linear-gradient(90deg,color-mix(in srgb,var(--accent) 9%,transparent) 0%,transparent 55%),
+    var(--panel);
+}
+.d-head .body{
+  font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  letter-spacing:.2em;text-transform:uppercase;color:var(--accent);
+}
+.d-head h2{
+  font-family:"Archivo",sans-serif;
+  font-variation-settings:"wdth" 116,"wght" 800;
+  font-size:clamp(25px,3.4vw,40px);line-height:1;
+  text-transform:uppercase;letter-spacing:-.01em;
+  margin:9px 0 12px;
+}
+.d-head p{margin:0;color:var(--ink-2);max-width:70ch;font-size:14.5px}
+
+.stats{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));
+  border-bottom:1px solid var(--line);
+}
+.stat{padding:15px 18px;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat .k{
+  font-family:"IBM Plex Mono",monospace;font-size:9.5px;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--ink-3);
+}
+.stat .v{
+  font-family:"Archivo",sans-serif;
+  font-variation-settings:"wdth" 112,"wght" 700;
+  font-size:21px;margin-top:4px;line-height:1.1;
+}
+.stat .v small{font-size:12px;color:var(--ink-2);font-variation-settings:"wght" 500}
+
+section.blk{padding:24px 30px;border-bottom:1px solid var(--line)}
+.blk h3{
+  font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--ink-3);margin:0 0 14px;font-weight:500;
+  display:flex;align-items:center;gap:10px;
+}
+.blk h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.blk p{margin:0 0 10px;max-width:76ch;color:var(--ink-2)}
+.blk p:last-child{margin-bottom:0}
+.blk p strong{color:var(--ink);font-weight:600}
+
+/* class cards */
+.classes{display:grid;gap:10px}
+.cls{
+  border:1px solid var(--line);
+  border-left:3px solid var(--accent);
+  background:var(--panel);
+  border-radius:2px;
+  overflow:hidden;
+}
+.cls > button{
+  width:100%;display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding:13px 16px;background:transparent;border:0;color:inherit;
+  cursor:pointer;font:inherit;text-align:left;
+}
+.cls > button:hover{background:var(--panel-2)}
+.cls .cname{
+  font-family:"Archivo",sans-serif;
+  font-variation-settings:"wdth" 110,"wght" 700;
+  text-transform:uppercase;font-size:14px;letter-spacing:.01em;
+}
+.cls .cmeta{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;
+  color:var(--ink-3);letter-spacing:.1em;text-transform:uppercase;margin-top:2px;
+}
+.cls .caret{color:var(--ink-3);font-size:12px;transition:transform .18s;font-family:"IBM Plex Mono",monospace}
+.cls[data-open="1"] .caret{transform:rotate(90deg)}
+.cls .cbody{display:none;padding:0 16px 15px;border-top:1px solid var(--line)}
+.cls[data-open="1"] .cbody{display:block}
+.cls .cbody p{padding-top:13px;color:var(--ink-2);font-size:14.2px;max-width:74ch}
+.spec{
+  display:flex;flex-wrap:wrap;gap:6px;margin-top:11px;
+}
+.spec span{
+  font-family:"IBM Plex Mono",monospace;font-size:10px;
+  letter-spacing:.07em;color:var(--ink-2);
+  border:1px solid var(--line-2);padding:3px 8px;border-radius:2px;
+  background:rgba(255,255,255,.015);
+}
+
+/* link chips */
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{
+  font-family:"IBM Plex Mono",monospace;font-size:11px;
+  color:var(--ink-2);text-decoration:none;
+  border:1px solid var(--line-2);border-radius:2px;
+  padding:5px 10px;transition:.13s;
+  background:rgba(255,255,255,.012);
+}
+.links a:hover{border-color:var(--accent);color:var(--ink);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.links a::after{content:" ↗";color:var(--ink-3);font-size:9px}
+
+/* honours */
+.hon{display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:2px;overflow:hidden}
+.hon div{
+  display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:baseline;
+  background:var(--panel);padding:10px 14px;
+}
+.hon .p{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--accent)}
+.hon .n{font-size:14.5px}
+.hon .t{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--ink-2);letter-spacing:.05em}
+
+footer.foot{
+  padding:22px 4px;color:var(--ink-3);font-size:12.5px;max-width:80ch;
+  font-family:"IBM Plex Mono",monospace;line-height:1.7;
+}
+
+/* mobile */
+@media (max-width:900px){
+  .grid{grid-template-columns:1fr;border-left:0;border-right:0}
+  .tower{border-right:0;border-bottom:1px solid var(--line);max-height:none}
+  .dossier{max-height:none}
+  .d-head,section.blk{padding-left:18px;padding-right:18px}
+  .wrap{padding:0 14px 60px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+</style>
+
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">
+    <span class="live"><span class="dot"></span>Season data · 2026</span>
+    <span>18 championships</span>
+    <span>42 car classes</span>
+  </div>
+  <h1>The Grid <em>/ 2026</em></h1>
+  <p class="lede">Every current international championship, the car classes inside it, where it races, who builds the cars, and why it exists. Pick a series from the tower.</p>
+</header>
+
+<div class="filters" id="filters"></div>
+
+<div class="grid">
+  <nav class="tower" id="tower" aria-label="Championships">
+    <div class="tower-head"><span>Championship</span><span>Class</span></div>
+    <div id="rows"></div>
+  </nav>
+  <main class="dossier" id="dossier" tabindex="-1"></main>
+</div>
+
+<footer class="foot">
+  Compiled July 2026. Entry lists, calendars and regulations reflect the 2026 season as announced —
+  grids move, so check the sanctioning body before relying on any single line.
+  Roll of honour counts are career titles in that championship only.
+  Circuit and manufacturer chips open a Wikipedia search in a new tab.
+</footer>
+</div>
+
+<script>
+const DISC = {
+  openwheel:{label:"Open-wheel", c:"var(--openwheel)"},
+  endurance:{label:"Endurance", c:"var(--endurance)"},
+  rally:{label:"Rally & off-road", c:"var(--rally)"},
+  gt:{label:"GT & touring", c:"var(--gt)"},
+  stock:{label:"Stock car", c:"var(--stock)"}
+};
+
+const DATA = [
+{
+  id:"f1", name:"FIA Formula One World Championship", short:"Formula 1", disc:"openwheel",
+  body:"FIA", founded:1950, rounds:"24", regions:["Europe","Americas","Middle East","Asia-Pacific"],
+  blurb:"The FIA's premier single-seater championship and the commercial centre of gravity for the whole sport. 2026 is the biggest technical reset in its history — new chassis rules and an entirely new power unit formula arriving together.",
+  origin:"Grand prix racing long predates the championship: the first event billed as a Grand Prix ran at Le Mans in 1906, and a European Championship ran on and off through the 1930s. After the war the FIA tied a handful of established grands prix into one points table for 1950 to crown a single World Champion driver. A constructors' title was added in 1958.",
+  classes:[
+    {n:"Formula 1 (2026 regulations)", m:"Prototype single-seater", d:"A ground-effect single-seater running a 1.6-litre V6 turbo hybrid, but with the power split rebalanced to roughly 50/50 between combustion and electric. The MGU-H is gone and the MGU-K is up to 350kW. Fuel is 100% sustainable. Cars are shorter, narrower and lighter than the previous generation, with movable front and rear aero replacing DRS and a manual override boost for the car behind.", s:["1.6L V6 turbo hybrid","~350kW electric","100% sustainable fuel","Active aero","18in Pirelli","11 teams"]}
+  ],
+  makers:["Ferrari","Mercedes-AMG","Honda","Audi","Red Bull Ford Powertrains","Cadillac","McLaren","Williams","Aston Martin","Alpine","Haas","Racing Bulls"],
+  makersNote:"Five power unit suppliers in 2026: Ferrari, Mercedes, Honda, Audi and Red Bull Ford. Cadillac joins as an eleventh team on Ferrari power; Audi takes over the Sauber entry as a works team; General Motors brings its own engine in 2029.",
+  circuits:["Albert Park","Shanghai International Circuit","Suzuka","Bahrain International Circuit","Jeddah Corniche","Miami International Autodrome","Circuit Gilles Villeneuve","Circuit de Monaco","Circuit de Barcelona-Catalunya","Red Bull Ring","Silverstone","Spa-Francorchamps","Hungaroring","Circuit Zandvoort","Monza","Madring","Baku City Circuit","Marina Bay","Circuit of the Americas","Autodromo Hermanos Rodriguez","Interlagos","Las Vegas Strip Circuit","Lusail","Yas Marina"],
+  hon:[["Michael Schumacher","7 titles"],["Lewis Hamilton","7 titles"],["Juan Manuel Fangio","5 titles"],["Alain Prost","4 titles"],["Sebastian Vettel","4 titles"]],
+  honNote:"Max Verstappen also holds four."
+},
+{
+  id:"wec", name:"FIA World Endurance Championship", short:"WEC", disc:"endurance",
+  body:"FIA / ACO", founded:2012, rounds:"8", regions:["Europe","Middle East","Americas","Asia-Pacific"],
+  blurb:"Global endurance racing built around the 24 Hours of Le Mans, and currently the deepest manufacturer field in motorsport. The 2026 grid runs 35 cars from 14 marques.",
+  origin:"The world championship for sportscars ran from 1953 and collapsed in 1992. The Automobile Club de l'Ouest kept endurance alive through Le Mans and the Le Mans Series, and in 2012 the FIA and ACO relaunched a full world championship around it. The Hypercar formula introduced in 2021 — and the parallel LMDh ruleset that let IMSA cars race in it — is what pulled the manufacturers back.",
+  classes:[
+    {n:"Hypercar", m:"LMH + LMDh prototypes", d:"The top class, and the reason the grid looks like it does. Two routes in: Le Mans Hypercar, where a manufacturer builds its own chassis and can run its own hybrid; and LMDh, built on one of four spec chassis with a common hybrid. Balance of Performance keeps the two convergent. Aston Martin's Valkyrie is the only entry running no hybrid at all.", s:["~500kW combined","~1030kg","BoP-regulated","Pro drivers","17 cars in 2026"]},
+    {n:"LMGT3", m:"FIA GT3 production-based", d:"Customer GT3 machinery run by independent teams with mandated driver gradings, so a Bronze-rated amateur shares every car with professionals. Replaced the old GTE Am category in 2024. Evo-spec updates arrive from Porsche, Ford and Ferrari for 2026.", s:["FIA GT3 spec","Bronze driver mandated","Customer teams","18 cars in 2026"]},
+    {n:"LMP2", m:"Spec Oreca prototype", d:"No longer part of the world championship points, but retained as a standalone class for the Le Mans 24 Hours itself. A spec Oreca 07 with a Gibson V8 — the closest thing endurance racing has to a level playing field.", s:["Oreca 07","Gibson 4.2 V8","Le Mans only"]}
+  ],
+  makers:["Alpine","Aston Martin","BMW","Cadillac","Ferrari","Genesis","Peugeot","Toyota","Corvette","Ford","Lexus","McLaren","Mercedes-AMG","Porsche"],
+  makersNote:"Genesis is the 2026 newcomer in Hypercar with the GMR-001. Porsche withdrew its factory 963s from Hypercar to concentrate on IMSA GTP, but remains in LMGT3 with Manthey.",
+  circuits:["Lusail International Circuit","Imola","Spa-Francorchamps","Circuit de la Sarthe","Interlagos","Circuit of the Americas","Fuji Speedway","Bahrain International Circuit"],
+  hon:[["Sebastien Buemi","Multiple world titles"],["Brendon Hartley","Multiple world titles"],["Kazuki Nakajima","Three world titles"],["Anthony Davidson","Two world titles"],["Mike Conway / Kamui Kobayashi / Jose Maria Lopez","Two as a crew"]],
+  honNote:"Endurance titles are shared between crews, so counts differ from single-seater series."
+},
+{
+  id:"fe", name:"ABB FIA Formula E World Championship", short:"Formula E", disc:"openwheel",
+  body:"FIA", founded:2014, rounds:"21 (2026-27)", regions:["Europe","Americas","Asia-Pacific","Middle East"],
+  blurb:"The all-electric single-seater world championship, and the one series on this list that races mostly on temporary street circuits. The Gen4 era opens under lights in Jeddah in December 2026.",
+  origin:"Conceived by the FIA as a proving ground for electric drivetrains and a way to bring racing into city centres where a combustion series could not go. It started in 2014 with a spec car and mandatory mid-race car swaps; it took until Gen2 in 2018 for a single car to last a full race.",
+  classes:[
+    {n:"Gen4", m:"Spec chassis, open powertrain", d:"The largest, heaviest and most powerful Formula E car yet: 600kW — over 800hp — with all-wheel drive active at all times rather than only at the start and in attack mode. That is a first for FIA single-seater racing. Battery capacity rises about 43%, with 55kWh of usable energy per race. Built from fully recyclable or reusable materials.", s:["600kW / ~815hp","Permanent AWD","55kWh deployable","0-100 in 1.8s","Debuts Dec 2026"]},
+    {n:"Gen3 Evo", m:"Outgoing spec", d:"The car that closes out the 2025-26 season. 350kW peak, all-wheel drive limited to race starts and attack mode, and the introduction of PIT BOOST mid-race fast charging.", s:["350kW","AWD in attack mode","PIT BOOST","Final season"]}
+  ],
+  makers:["Porsche","Jaguar","Nissan","Citroen","Mahindra","Lola","Opel"],
+  makersNote:"Opel joins for the Gen4 era, taking the manufacturer count to seven. Porsche supplies the deepest customer network on the grid.",
+  circuits:["Jeddah Corniche","Autodromo Hermanos Rodriguez","Circuit of the Americas","Miami International Autodrome","Interlagos","Sanya","Tempelhof","Circuit de Monaco","Brands Hatch","Zandvoort","Madrid","Shanghai International Circuit","Tokyo Street Circuit"],
+  hon:[["Jean-Eric Vergne","2 titles"],["Nyck de Vries","1 title"],["Lucas di Grassi","1 title"],["Sebastien Buemi","1 title"],["Pascal Wehrlein","1 title"]],
+  honNote:"Vergne remains the only back-to-back champion in the series."
+},
+{
+  id:"wrc", name:"FIA World Rally Championship", short:"WRC", disc:"rally",
+  body:"FIA", founded:1973, rounds:"14", regions:["Europe","Africa","Americas","Asia-Pacific","Middle East"],
+  blurb:"Point-to-point racing against the clock on closed public roads. 2026 is the last season of the Rally1 formula before a cost-capped reset in 2027.",
+  origin:"Rallying's marquee events — Monte Carlo, the Acropolis, the Safari, the RAC — existed independently for decades. The FIA bound them into an International Championship for Manufacturers in 1973; a drivers' title followed in 1979. Group B's spectacular escalation and its 1986 ban shaped every ruleset since.",
+  classes:[
+    {n:"Rally1", m:"Top-tier prototype", d:"Spaceframe construction with a 1.6-litre turbo four driving all four wheels. The hybrid unit that defined the class at its 2022 launch was dropped from 2025. Only manufacturers running Rally1 cars score manufacturer points. Two extra homologation jokers were granted for its final year.", s:["1.6L turbo, 4WD","Spaceframe","No hybrid since 2025","Hankook control tyre"]},
+    {n:"Rally2 (WRC2)", m:"Customer four-wheel drive", d:"The commercial backbone of world rallying and the class the 2027 top-tier rules will be built around. A 1.6-litre turbo four-wheel-drive car sold to privateers, contested as its own championship at every round.", s:["1.6L turbo, 4WD","Customer car","Privateer championship"]},
+    {n:"Rally3", m:"Entry four-wheel drive", d:"The first four-wheel-drive rung on the FIA Rally Pyramid, bridging front-drive Rally4 and full Rally2. Runs as WRC3 in support of the world championship.", s:["1.5L turbo, 4WD","Cost-controlled","Junior pathway"]}
+  ],
+  makers:["Toyota","Hyundai","M-Sport Ford","Skoda","Citroen","Volkswagen"],
+  makersNote:"Toyota, Hyundai and M-Sport Ford are the three Rally1 manufacturers. Skoda, Citroen, Ford and Volkswagen supply the much larger Rally2 field.",
+  circuits:["Rallye Monte-Carlo","Rally Sweden","Safari Rally Kenya","Rally Islas Canarias","Rally de Portugal","Rally Italia Sardegna","Acropolis Rally","Rally Finland","Rally Paraguay","Rally Chile","Rally Japan","Rally Saudi Arabia"],
+  hon:[["Sebastien Loeb","9 titles"],["Sebastien Ogier","9 titles"],["Juha Kankkunen","4 titles"],["Tommi Makinen","4 titles"],["Walter Rohrl / Carlos Sainz / Marcus Gronholm","2 titles each"]],
+  honNote:"Loeb's nine were consecutive, from 2004 to 2012."
+},
+{
+  id:"w2rc", name:"FIA World Rally-Raid Championship", short:"W2RC", disc:"rally",
+  body:"FIA / FIM", founded:2022, rounds:"5", regions:["Middle East","Africa","Americas","Europe"],
+  blurb:"Cross-country rally raid — multi-day navigation and endurance across desert and open terrain, anchored by the Dakar Rally.",
+  origin:"Rally raid grew out of the Paris-Dakar, founded in 1979. The FIA ran a Cross-Country Rally World Cup for years, but only in 2022 elevated it to full world championship status with Dakar as its opening round.",
+  classes:[
+    {n:"Ultimate (T1+)", m:"Purpose-built prototype", d:"The factory class. Long-travel prototypes with big wheels and enormous suspension travel, built to survive hundreds of kilometres of unmapped terrain per day. Increasingly a testbed for alternative fuels and hydrogen.", s:["Prototype chassis","350mm travel","Two-wheel or four-wheel drive"]},
+    {n:"Challenger (T3)", m:"Lightweight prototype", d:"Small, light, cost-capped buggies with limited power. Often the fastest way for a privateer to be competitive overall on a rough stage.", s:["Lightweight buggy","Restricted power","Cost-controlled"]},
+    {n:"SSV (T4)", m:"Production side-by-side", d:"Production-based side-by-side vehicles with tight technical limits — the most accessible route into rally raid.", s:["Production-based","Turbocharged","Spec-controlled"]},
+    {n:"Stock (T2)", m:"Series production 4x4", d:"Near-showroom four-wheel-drives with safety equipment and little else. The class that most resembles what the original Dakar was about.", s:["Series production","Minimal modification"]},
+    {n:"Trucks (T5)", m:"Cross-country trucks", d:"Full-size race trucks running the same route as the cars, competing for their own title.", s:["Over 3.5t","Kamaz / Iveco / Tatra"]}
+  ],
+  makers:["Toyota","Ford","Dacia","Mini","Audi","Can-Am","Taurus"],
+  circuits:["Dakar Rally","Abu Dhabi Desert Challenge","Desafio Ruta 40","Rallye du Maroc","BP Ultimate Rally-Raid Portugal"],
+  hon:[["Nasser Al-Attiyah","Multiple Dakar and W2RC titles"],["Stephane Peterhansel","14 Dakar wins across bike and car"],["Carlos Sainz","Four Dakar wins"],["Ari Vatanen","Four Dakar wins"],["Sebastien Loeb","Multiple Dakar stage-win records"]],
+  honNote:"Rally raid honours are usually counted in Dakar victories rather than championship titles, given how recently the W2RC was created."
+},
+{
+  id:"wrx", name:"FIA World Rallycross Championship", short:"World RX", disc:"rally",
+  body:"FIA", founded:2014, rounds:"10", regions:["Europe","Nordics","Middle East"],
+  blurb:"Short, brutal head-to-head races on mixed tarmac and gravel circuits. Five or six cars, a standing start, and roughly four minutes to sort it out.",
+  origin:"Rallycross was invented for British television in 1967 when a rally was cancelled and organisers put the cars on a mixed-surface circuit instead. A European championship followed; the FIA promoted it to world championship status in 2014.",
+  classes:[
+    {n:"RX1", m:"Supercar", d:"The headline class: roughly 600hp from a 2-litre turbo four, all-wheel drive, and 0-100km/h quicker than a Formula 1 car off the line thanks to launch traction on loose surface.", s:["2.0L turbo, ~600hp","All-wheel drive","0-100 under 2s"]},
+    {n:"RX2e", m:"Electric support class", d:"A spec all-electric single-make series running in support, used as a feeder and as a technical proving ground.", s:["Spec electric","250kW","Feeder category"]}
+  ],
+  makers:["Volkswagen","Peugeot","Ford","Hyundai","Renault","Skoda"],
+  circuits:["Holjes","Lydden Hill","Circuit de Spa-Francorchamps","Nurburgring","Montalegre","Istanbul Park","Hell","Circuit de Lohéac"],
+  hon:[["Johan Kristoffersson","Multiple world titles"],["Petter Solberg","2 titles"],["Mattias Ekstrom","1 title"],["Timmy Hansen","1 title"],["Niclas Gronholm","1 title"]],
+  honNote:"Kristoffersson is by some distance the most successful driver in the championship's history."
+},
+{
+  id:"f2", name:"FIA Formula 2 Championship", short:"Formula 2", disc:"openwheel",
+  body:"FIA", founded:2017, rounds:"14", regions:["Europe","Middle East","Asia-Pacific"],
+  blurb:"The final rung before Formula 1, run as a support championship at grand prix weekends on a single spec car.",
+  origin:"Descends directly from GP2, created in 2005 to replace Formula 3000 as F1's official feeder. Renamed Formula 2 in 2017 to restore a name the FIA had used on and off since 1948. Spec machinery is deliberate: it makes driver comparison the point.",
+  classes:[
+    {n:"Formula 2", m:"Spec single-seater", d:"A Dallara chassis with a 3.4-litre Mecachrome turbo V6 producing around 620hp, on 18-inch Pirellis matched to F1's tyre philosophy. Every car is identical, so results are read as a direct ranking of driver and team operational quality. Weekends run a reversed-grid sprint and a feature race with a mandatory pit stop.", s:["Dallara chassis","3.4L Mecachrome V6","~620hp","Sprint + feature","Spec for all"]}
+  ],
+  makers:["Dallara","Mecachrome","Pirelli"],
+  makersNote:"Spec series — one chassis, one engine, one tyre supplier for the whole field.",
+  circuits:["Sakhir","Jeddah","Melbourne","Imola","Monaco","Barcelona","Spielberg","Silverstone","Spa-Francorchamps","Hungaroring","Monza","Baku","Lusail","Yas Marina"],
+  hon:[["Charles Leclerc","2017 champion"],["George Russell","2018 champion"],["Oscar Piastri","2021 champion"],["Nico Hulkenberg","2009 GP2 champion"],["Lewis Hamilton","2006 GP2 champion"]],
+  honNote:"No driver has ever won this championship twice — the rules effectively require the champion to move on."
+},
+{
+  id:"f3", name:"FIA Formula 3 Championship", short:"Formula 3", disc:"openwheel",
+  body:"FIA", founded:2019, rounds:"10", regions:["Europe","Middle East"],
+  blurb:"The step below Formula 2, also supporting selected grand prix weekends, with larger grids and lower running costs.",
+  origin:"Formula 3 as a concept dates to 1950 and produced most of the great post-war names. The current championship was formed in 2019 by merging GP3 with the FIA European Formula 3 Championship into a single FIA-sanctioned global ladder rung.",
+  classes:[
+    {n:"Formula 3", m:"Spec single-seater", d:"A Dallara chassis with a naturally aspirated 3.4-litre Mecachrome V6 at around 380hp, halo-equipped and DRS-fitted. Grids run to 30 cars, which makes it a very different racing education from F2 — traffic and qualifying position dominate.", s:["Dallara F3 2019","3.4L NA V6","~380hp","30-car grids","Spec for all"]}
+  ],
+  makers:["Dallara","Mecachrome","Pirelli"],
+  circuits:["Sakhir","Melbourne","Imola","Monaco","Barcelona","Spielberg","Silverstone","Spa-Francorchamps","Hungaroring","Monza"],
+  hon:[["Robert Shwartzman","2019 champion"],["Oscar Piastri","2020 champion"],["Dennis Hauger","2021 champion"],["Victor Martins","2022 champion"],["Gabriel Bortoleto","2023 champion"]],
+  honNote:"Piastri won F3 and F2 back to back in consecutive rookie seasons — a unique record."
+},
+{
+  id:"f1a", name:"F1 Academy", short:"F1 Academy", disc:"openwheel",
+  body:"Formula 1", founded:2023, rounds:"7", regions:["Europe","Americas","Asia-Pacific","Middle East"],
+  blurb:"An all-female single-seater championship supporting F1 race weekends, created to widen the pipeline into the junior ladder.",
+  origin:"Formula 1 set it up in 2023 after the collapse of W Series, with a different structure: every F1 team backs a car, entries are subsidised, and the whole championship runs on the grand prix undercard for maximum visibility.",
+  classes:[
+    {n:"F1 Academy", m:"Formula 4 spec", d:"A Tatuus F4-T421 chassis with a 1.4-litre turbo Autotecnica engine, the same platform used across regional Formula 4 championships. Each of the eleven F1 teams affiliates with an entry and provides livery and mentorship.", s:["Tatuus F4-T421","1.4L turbo","~165hp","Pirelli","Team-affiliated entries"]}
+  ],
+  makers:["Tatuus","Autotecnica","Pirelli"],
+  circuits:["Shanghai","Miami","Montreal","Zandvoort","Singapore","Circuit of the Americas","Yas Marina"],
+  hon:[["Marta Garcia","2023 champion"],["Abbi Pulling","2024 champion"],["Doriane Pin","2025 champion"]],
+  honNote:"Still a young championship — three titles awarded so far."
+},
+{
+  id:"indycar", name:"NTT IndyCar Series", short:"IndyCar", disc:"openwheel",
+  body:"IndyCar / Penske Entertainment", founded:1996, rounds:"17", regions:["North America"],
+  blurb:"North America's premier open-wheel championship, and the only major series that mixes superspeedway ovals, short ovals, road courses and street circuits in one points table.",
+  origin:"American championship car racing dates to 1905, and the Indianapolis 500 to 1911. The modern series traces to the 1996 split between CART and the Indy Racing League, which fractured the sport for a decade before reunification in 2008. The Indy 500 remains the single biggest event on the calendar by a wide margin.",
+  classes:[
+    {n:"IndyCar", m:"Spec chassis, two engine suppliers", d:"A Dallara IR-18 spec chassis with the mandatory Aeroscreen, powered by a 2.2-litre twin-turbo V6 from either Honda or Chevrolet. Since 2024 all cars run a hybrid energy recovery unit, giving over 800hp in short bursts when combined with push-to-pass. Aero packages change completely between superspeedway and road-course configuration.", s:["Dallara IR-18","2.2L twin-turbo V6","Hybrid ERS","Aeroscreen","Firestone control tyre"]},
+    {n:"Indy NXT", m:"Feeder championship", d:"The direct support ladder, running a spec Dallara IL-15 on many of the same weekends, with a scholarship toward an IndyCar seat for the champion.", s:["Dallara IL-15","2.0L turbo","Scholarship prize"]}
+  ],
+  makers:["Honda","Chevrolet","Dallara","Firestone"],
+  makersNote:"Honda and Chevrolet are both committed beyond 2027. A new Dallara IR-28 chassis and a 2.4-litre hybrid V6 formula arrive in 2028.",
+  circuits:["St. Petersburg","Thermal Club","Long Beach","Barber Motorsports Park","Indianapolis road course","Indianapolis Motor Speedway","Detroit","World Wide Technology Raceway","Road America","Mid-Ohio","Iowa Speedway","Toronto","Laguna Seca","Portland","Milwaukee Mile","Nashville Superspeedway"],
+  hon:[["A.J. Foyt","7 titles"],["Scott Dixon","6 titles"],["Mario Andretti","4 titles"],["Sebastien Bourdais","4 titles"],["Dario Franchitti","4 titles"]],
+  honNote:"Counts span the AAA, USAC, CART, IRL and IndyCar eras of the same lineage."
+},
+{
+  id:"imsa", name:"IMSA WeatherTech SportsCar Championship", short:"IMSA", disc:"endurance",
+  body:"IMSA", founded:2014, rounds:"11", regions:["North America"],
+  blurb:"North American sportscar racing, built around the Rolex 24 at Daytona and the Sebring 12 Hours. Four classes on track at once.",
+  origin:"IMSA was founded in 1969 and its GT championship became the definitive American sportscar series through the Group C and GTP era of the 1980s. The current championship was formed in 2014 by merging the American Le Mans Series with the Rolex Sports Car Series, ending a second long-running split in American racing.",
+  classes:[
+    {n:"GTP", m:"Hybrid prototype", d:"The headline class, running LMDh cars — a spec chassis from one of four constructors with a common hybrid system and a manufacturer's own engine and bodywork. The same platform can race in WEC Hypercar, which is why the two championships share so many marques. Aston Martin's Valkyrie runs here without a hybrid.", s:["LMDh + LMH","Bosch/Williams hybrid","5 manufacturers","11 cars"]},
+    {n:"LMP2", m:"Spec Oreca prototype", d:"A one-make prototype class on the Oreca 07-Gibson, contested by professional and gentleman driver pairings. Consistency wins it more often than pace.", s:["Oreca 07","Gibson V8","Pro-Am"]},
+    {n:"GTD PRO", m:"Factory GT3", d:"FIA GT3 cars run by factory teams with full professional line-ups. Introduced in 2022 to separate manufacturer efforts from customer racing.", s:["FIA GT3","All-professional","8 full-season entries"]},
+    {n:"GTD", m:"Customer GT3", d:"The same GT3 machinery, but with mandated amateur participation. The largest class on the grid, and the commercial engine of the paddock.", s:["FIA GT3","Bronze/Silver mandated","14 full-season entries"]}
+  ],
+  makers:["Acura","Aston Martin","BMW","Cadillac","Porsche","Chevrolet","Ferrari","Ford","Lamborghini","Lexus","Mercedes-AMG"],
+  makersNote:"GTP runs five marques in 2026: Acura, Aston Martin, BMW, Cadillac and Porsche. Porsche moved its factory prototype programme here after leaving WEC Hypercar.",
+  circuits:["Daytona International Speedway","Sebring International Raceway","Long Beach","Laguna Seca","Detroit","Watkins Glen","Canadian Tire Motorsport Park","Road America","Virginia International Raceway","Indianapolis Motor Speedway","Michelin Raceway Road Atlanta"],
+  hon:[["Scott Pruett","5 overall titles"],["Ricky Taylor","Multiple prototype titles"],["Jordan Taylor","Multiple prototype titles"],["Felipe Nasr","GTP champion"],["Dane Cameron","Multiple prototype titles"]],
+  honNote:"IMSA titles are awarded per class, so overall comparison across eras is imperfect."
+},
+{
+  id:"elms", name:"European Le Mans Series", short:"ELMS", disc:"endurance",
+  body:"ACO", founded:2004, rounds:"6", regions:["Europe"],
+  blurb:"The ACO's European feeder to Le Mans — four-hour races, huge LMP2 grids, and automatic Le Mans invitations for class champions.",
+  origin:"Created by the ACO to give European teams a Le Mans pathway after the original European Le Mans Series folded in 2001. Relaunched in its current form in 2012 and now the largest prototype grid in the world by car count.",
+  classes:[
+    {n:"LMP2", m:"Spec Oreca prototype", d:"Oreca 07-Gibson, professional and silver-rated crews, four-hour races. The single most competitive prototype class anywhere by grid size.", s:["Oreca 07","Gibson V8","4-hour races"]},
+    {n:"LMP3", m:"Entry prototype", d:"A cost-controlled closed prototype on a Ligier or Duqueine chassis with a Toyota V6 — the cheapest way into prototype racing.", s:["Ligier / Duqueine","Toyota V6","Cost-capped"]},
+    {n:"LMGT3", m:"Customer GT3", d:"FIA GT3 machinery aligned with the WEC's LMGT3 regulations, with Bronze driver requirements.", s:["FIA GT3","Bronze mandated","Le Mans invite"]}
+  ],
+  makers:["Oreca","Ligier","Duqueine","Ferrari","Porsche","Aston Martin","McLaren","BMW","Mercedes-AMG","Corvette","Lexus"],
+  circuits:["Circuit Paul Ricard","Autodromo Nazionale Monza","Circuit de Barcelona-Catalunya","Imola","Silverstone","Algarve International Circuit","Spa-Francorchamps"],
+  hon:[["Filipe Albuquerque","Multiple LMP2 titles"],["Robert Kubica","2021 LMP2 champion"],["Louis Deletraz","LMP2 champion"],["Ferdinand Habsburg","LMP2 champion"],["Roberto Merhi","LMP2 champion"]],
+  honNote:"The ELMS is a proving ground — most champions move up to WEC within a season or two."
+},
+{
+  id:"gtwc", name:"Fanatec GT World Challenge Europe", short:"GT World Challenge", disc:"gt",
+  body:"SRO Motorsports Group", founded:2011, rounds:"10", regions:["Europe"],
+  blurb:"The biggest GT3 championship in the world, split into a Sprint Cup and an Endurance Cup, and crowned by the Spa 24 Hours.",
+  origin:"Founded by SRO as the Blancpain Endurance Series in 2011, consolidating a fragmented European GT scene under the FIA GT3 ruleset SRO itself had authored in 2005. GT3 is now the most widely adopted race car category in the world, and this is its flagship.",
+  classes:[
+    {n:"Pro", m:"Factory-supported GT3", d:"All-professional line-ups in FIA GT3 machinery. This is where manufacturers benchmark themselves against each other under Balance of Performance.", s:["FIA GT3","All-professional","BoP-regulated"]},
+    {n:"Gold Cup", m:"Mixed grading", d:"A crew combining Gold-rated drivers, sitting between full professional and amateur entries.", s:["Gold-rated crews"]},
+    {n:"Silver Cup", m:"Young driver class", d:"Entirely Silver-rated drivers — in practice a class for young professionals building a GT career.", s:["Silver-rated only","Young driver route"]},
+    {n:"Bronze Cup", m:"Gentleman driver class", d:"Anchored by a Bronze-rated gentleman driver, the commercial foundation of GT racing.", s:["Bronze-anchored crews"]},
+    {n:"Endurance Cup", m:"Long-distance format", d:"Three-hour races plus the Spa 24 Hours, run with three-driver crews. A separate title to the Sprint Cup, with an overall championship combining both.", s:["3-hour races","Spa 24 Hours","Three drivers"]},
+    {n:"Sprint Cup", m:"Short-format", d:"Two one-hour races per weekend with a driver change and a pit window, contested by two-driver crews.", s:["2 x 60 minutes","Two drivers","Mandatory swap"]}
+  ],
+  makers:["Ferrari","Porsche","Mercedes-AMG","Audi","BMW","Lamborghini","Aston Martin","McLaren","Ford","Bentley"],
+  circuits:["Circuit Paul Ricard","Brands Hatch","Monza","Zandvoort","Spa-Francorchamps","Misano","Nurburgring","Hockenheimring","Circuit de Barcelona-Catalunya","Magny-Cours"],
+  hon:[["Raffaele Marciello","Multiple overall titles"],["Maro Engel","Multiple titles and Spa 24 wins"],["Laurens Vanthoor","Multiple titles"],["Robin Frijns","Multiple titles"],["Dries Vanthoor","Multiple titles"]],
+  honNote:"SRO awards separate Sprint, Endurance and Overall titles, plus class titles within each."
+},
+{
+  id:"dtm", name:"Deutsche Tourenwagen Masters", short:"DTM", disc:"gt",
+  body:"ADAC", founded:1984, rounds:"8", regions:["Europe"],
+  blurb:"Germany's headline sprint championship, now run to GT3 regulations after decades as a bespoke silhouette-car series.",
+  origin:"Founded in 1984 as the Deutsche Produktionswagen Meisterschaft, it became a manufacturer arms race with Group A and later Class 1 silhouette cars — Mercedes, Alfa Romeo, Opel, Audi and BMW spending enormously on 600hp two-litre prototypes wearing production shells. That model collapsed twice. Since 2021 it has run customer GT3 cars, and the ADAC took over promotion in 2023.",
+  classes:[
+    {n:"DTM (GT3)", m:"Customer GT3 sprint", d:"FIA GT3 machinery run in a single-driver sprint format — one-hour races with a mandatory pit stop, two per weekend. Balance of Performance and a spec tyre keep the field close; success ballast adds another layer.", s:["FIA GT3","Single driver","1-hour sprints","BoP + ballast"]}
+  ],
+  makers:["Mercedes-AMG","BMW","Porsche","Ferrari","Lamborghini","Audi","Aston Martin","McLaren"],
+  circuits:["Oschersleben","Lausitzring","Zandvoort","Norisring","Nurburgring","Sachsenring","Red Bull Ring","Hockenheimring"],
+  hon:[["Bernd Schneider","5 titles"],["Klaus Ludwig","3 titles"],["Rene Rast","3 titles"],["Mattias Ekstrom","2 titles"],["Timo Scheider","2 titles"]],
+  honNote:"Schneider's five span the Class 1 and early modern eras."
+},
+{
+  id:"supergt", name:"Super GT", short:"Super GT", disc:"gt",
+  body:"GTA", founded:1994, rounds:"8", regions:["Asia-Pacific"],
+  blurb:"Japan's flagship sportscar championship and arguably the most technically distinctive series in the world — two wildly different classes racing together, with heavy success ballast.",
+  origin:"Began in 1994 as the All Japan Grand Touring Car Championship, an evolution of Japanese Group A and Group C racing. Renamed Super GT in 2005 as it expanded beyond Japan. The GT500 rules were harmonised with DTM's Class 1 regulations in 2014, briefly allowing crossover races.",
+  classes:[
+    {n:"GT500", m:"Japanese silhouette prototype", d:"Carbon-tub silhouette cars from Toyota, Nissan and Honda with 2-litre turbo fours producing around 650hp. They wear production bodyshells but share almost nothing with the road cars. Ballast is added according to championship position, and the racing is famously close.", s:["2.0L turbo, ~650hp","Carbon monocoque","Success ballast","3 manufacturers"]},
+    {n:"GT300", m:"Mixed GT3 and JAF-GT", d:"Runs on the same track at the same time as GT500. A mix of FIA GT3 customer cars and Japan's own JAF-GT and Mother Chassis machinery, which allows bespoke mid-engined cars wearing production shells. Traffic management between the two classes is the defining skill of the championship.", s:["FIA GT3 + JAF-GT","Mother Chassis","~300hp class target"]}
+  ],
+  makers:["Toyota","Nissan","Honda","Subaru","Mercedes-AMG","Porsche","Ferrari","Lamborghini","BMW","Audi"],
+  circuits:["Okayama International Circuit","Fuji Speedway","Suzuka Circuit","Sportsland SUGO","Autopolis","Mobility Resort Motegi","Chang International Circuit"],
+  hon:[["Tsugio Matsuda","Multiple GT500 titles"],["Ronnie Quintarelli","4 GT500 titles"],["Satoshi Motoyama","4 GT500 titles"],["Juichi Wakisaka","3 GT500 titles"],["Naoki Yamamoto","Multiple GT500 titles"]],
+  honNote:"Quintarelli is the most successful non-Japanese driver in the championship's history."
+},
+{
+  id:"sformula", name:"Super Formula", short:"Super Formula", disc:"openwheel",
+  body:"JRP", founded:1973, rounds:"9", regions:["Asia-Pacific"],
+  blurb:"Japan's top single-seater championship, and the fastest open-wheel car in the world outside Formula 1.",
+  origin:"Descends from Japanese Formula 2000 in 1973, through Japanese F2, Japanese F3000 and Formula Nippon, taking the Super Formula name in 2013. It has always run to its own rules rather than importing a European formula, and has served as a landing spot for F1 drivers and a proving ground for Honda and Toyota juniors.",
+  classes:[
+    {n:"Super Formula (SF23)", m:"Spec single-seater", d:"A Dallara SF23 chassis with 2-litre turbocharged four-cylinder engines from Toyota and Honda producing around 550hp, on a car weighing roughly 670kg. Carbon-neutral fuel and sustainable tyres since 2023. The power-to-weight ratio is the reason lap times sit close to Formula 1's.", s:["Dallara SF23","2.0L turbo, ~550hp","~670kg","Carbon-neutral fuel","Yokohama tyres"]}
+  ],
+  makers:["Toyota","Honda","Dallara","Yokohama"],
+  circuits:["Suzuka Circuit","Fuji Speedway","Autopolis","Sportsland SUGO","Mobility Resort Motegi","Okayama International Circuit"],
+  hon:[["Satoshi Motoyama","4 titles"],["Kazuki Nakajima","3 titles"],["Tomoaki Nakamura","Multiple titles"],["Naoki Yamamoto","3 titles"],["Ralt/Lola-era champions","Historic lineage"]],
+  honNote:"Titles span the Japanese F2, F3000, Formula Nippon and Super Formula eras of the same championship."
+},
+{
+  id:"tcr", name:"TCR World Tour", short:"TCR World Tour", disc:"gt",
+  body:"WSC Group", founded:2023, rounds:"9", regions:["Europe","Asia-Pacific","Americas","Middle East"],
+  blurb:"The global touring car championship, run as an overlay on regional TCR series rather than as a standalone calendar.",
+  origin:"TCR was created in 2015 as a cheap, customer-focused touring car formula, and spread fast enough to replace the FIA's own World Touring Car Championship — the WTCR ran to TCR rules from 2018 and ended in 2022. The World Tour launched in 2023 with a novel structure: its rounds are held inside existing national and regional TCR championships, so world-tour regulars race local entrants at every stop.",
+  classes:[
+    {n:"TCR", m:"Production-based touring car", d:"Front-wheel-drive two-litre turbo touring cars built from four- and five-door production models, with sequential gearboxes and tight cost controls. Cars are sold to customers outright rather than leased, which is why the ruleset spread across so many countries.", s:["2.0L turbo, FWD","~350hp","Sequential gearbox","Customer-owned","Balance of Performance"]}
+  ],
+  makers:["Hyundai","Honda","Audi","Cupra","Lynk & Co","Alfa Romeo","Peugeot","Toyota"],
+  circuits:["Circuit Ricardo Tormo","Vila Real","Hungaroring","Interlagos","Ningbo International Speedpark","Zhuzhou","Bahrain International Circuit","Circuit Paul Ricard"],
+  hon:[["Yann Ehrlacher","Multiple world titles"],["Norbert Michelisz","World champion"],["Mikel Azcona","World champion"],["Esteban Guerrieri","Multiple runner-up"],["Thed Bjork","World champion"]],
+  honNote:"Counts combine WTCR and TCR World Tour honours, which share the same technical ruleset."
+},
+{
+  id:"nascar", name:"NASCAR Cup Series", short:"NASCAR Cup", disc:"stock",
+  body:"NASCAR", founded:1949, rounds:"36", regions:["North America","Europe"],
+  blurb:"The largest stock car championship in the world, run almost entirely in the United States over a 36-race season with a playoff format deciding the title.",
+  origin:"Founded by Bill France Sr. in 1948 to bring order to a chaotic Southern stock car scene with roots in Prohibition-era bootlegging. The Strictly Stock division ran its first season in 1949. Purpose-built superspeedways at Daytona and Talladega turned it into a national sport, and the Next Gen car introduced in 2022 modernised the technical package substantially.",
+  classes:[
+    {n:"Cup Series (Next Gen)", m:"Silhouette stock car", d:"A spec tubular chassis with composite bodywork styled after production models, an independent rear suspension, a single-lug 18-inch wheel and a sequential transaxle — all new with the Next Gen car in 2022. Naturally aspirated 5.86-litre V8s make around 670hp, restricted to roughly 510hp at Daytona and Talladega.", s:["5.86L NA V8","~670hp","Spec chassis","Single-lug 18in","36 races + playoffs"]},
+    {n:"Xfinity Series", m:"Second tier", d:"The primary support championship, running an older-generation chassis and serving as the main development route to Cup.", s:["V8, ~650hp","Development series"]},
+    {n:"Craftsman Truck Series", m:"Pickup racing", d:"Race-prepared pickup silhouettes on a shorter calendar, historically the entry point for young American oval racers.", s:["V8 pickup silhouette","Shorter season"]}
+  ],
+  makers:["Chevrolet","Ford","Toyota"],
+  makersNote:"Three manufacturers compete in Cup. NASCAR ran an exhibition at Le Mans in 2023 and holds a street race in Mexico City and an exhibition round in Europe.",
+  circuits:["Daytona International Speedway","Talladega Superspeedway","Bristol Motor Speedway","Darlington Raceway","Charlotte Motor Speedway","Martinsville Speedway","Watkins Glen","Sonoma Raceway","Circuit of the Americas","Indianapolis Motor Speedway","Phoenix Raceway","Las Vegas Motor Speedway","Chicago Street Course","Autodromo Hermanos Rodriguez"],
+  hon:[["Richard Petty","7 titles"],["Dale Earnhardt","7 titles"],["Jimmie Johnson","7 titles"],["Jeff Gordon","4 titles"],["Cale Yarborough","3 titles"]],
+  honNote:"Johnson's included five consecutive from 2006 to 2010."
+}
+];
+
+/* ---------- render ---------- */
+const rowsEl = document.getElementById("rows");
+const dossEl = document.getElementById("dossier");
+const filtEl = document.getElementById("filters");
+let filter = "all", current = DATA[0].id;
+
+function wiki(name){
+  return "https://en.wikipedia.org/wiki/Special:Search?search=" + encodeURIComponent(name);
+}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+
+/* filters */
+const filterDefs = [["all","All series",null]].concat(Object.entries(DISC).map(([k,v])=>[k,v.label,v.c]));
+filtEl.innerHTML = filterDefs.map(([k,l,c])=>
+  `<button class="chip" data-f="${k}" aria-pressed="${k==='all'}">${c?`<span class="swatch" style="background:${c}"></span>`:""}${l}</button>`
+).join("");
+filtEl.addEventListener("click",e=>{
+  const b=e.target.closest("[data-f]"); if(!b) return;
+  filter=b.dataset.f;
+  [...filtEl.children].forEach(c=>c.setAttribute("aria-pressed", c.dataset.f===filter));
+  renderTower();
+});
+
+function renderTower(){
+  const list = DATA.filter(d=>filter==="all"||d.disc===filter);
+  if(!list.some(d=>d.id===current) && list.length){ current=list[0].id; renderDossier(); }
+  rowsEl.innerHTML = list.map((d,i)=>{
+    const c = DISC[d.disc].c;
+    return `<button class="row" data-id="${d.id}" role="tab" aria-selected="${d.id===current}" style="--rowcolor:${c}">
+      <span class="idx">${String(i+1).padStart(2,"0")}</span>
+      <span><span class="nm">${esc(d.short)}</span><span class="sub">${esc(d.body)} · est. ${d.founded}</span></span>
+      <span class="tag">${d.classes.length} cls</span>
+    </button>`;
+  }).join("");
+}
+
+function renderDossier(){
+  const d = DATA.find(x=>x.id===current);
+  const c = DISC[d.disc].c;
+  dossEl.style.setProperty("--accent", c);
+  dossEl.innerHTML = `
+  <div class="d-head">
+    <div class="body">${esc(d.body)} · ${esc(DISC[d.disc].label)}</div>
+    <h2>${esc(d.name)}</h2>
+    <p>${esc(d.blurb)}</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="k">First season</div><div class="v">${d.founded}</div></div>
+    <div class="stat"><div class="k">Rounds</div><div class="v">${esc(d.rounds)}</div></div>
+    <div class="stat"><div class="k">Car classes</div><div class="v">${d.classes.length}</div></div>
+    <div class="stat"><div class="k">Manufacturers</div><div class="v">${d.makers.length}<small> listed</small></div></div>
+    <div class="stat"><div class="k">Regions</div><div class="v"><small>${d.regions.map(esc).join(" · ")}</small></div></div>
+  </div>
+
+  <section class="blk">
+    <h3>Why it exists</h3>
+    <p>${esc(d.origin)}</p>
+  </section>
+
+  <section class="blk">
+    <h3>Car classes</h3>
+    <div class="classes">
+      ${d.classes.map((cl,i)=>`
+        <div class="cls" data-open="${i===0?1:0}">
+          <button data-cls="${i}" aria-expanded="${i===0}">
+            <span><span class="cname">${esc(cl.n)}</span><span class="cmeta">${esc(cl.m)}</span></span>
+            <span class="caret">▶</span>
+          </button>
+          <div class="cbody">
+            <p>${esc(cl.d)}</p>
+            <div class="spec">${cl.s.map(s=>`<span>${esc(s)}</span>`).join("")}</div>
+          </div>
+        </div>`).join("")}
+    </div>
+  </section>
+
+  <section class="blk">
+    <h3>Manufacturers</h3>
+    ${d.makersNote?`<p>${esc(d.makersNote)}</p>`:""}
+    <div class="links">${d.makers.map(m=>`<a href="${wiki(m+" motorsport")}" target="_blank" rel="noopener">${esc(m)}</a>`).join("")}</div>
+  </section>
+
+  <section class="blk">
+    <h3>Where it races · 2026</h3>
+    <div class="links">${d.circuits.map(t=>`<a href="${wiki(t)}" target="_blank" rel="noopener">${esc(t)}</a>`).join("")}</div>
+  </section>
+
+  <section class="blk">
+    <h3>Roll of honour</h3>
+    <div class="hon">
+      ${d.hon.map((h,i)=>`<div><span class="p">${String(i+1).padStart(2,"0")}</span><span class="n">${esc(h[0])}</span><span class="t">${esc(h[1])}</span></div>`).join("")}
+    </div>
+    ${d.honNote?`<p style="margin-top:12px">${esc(d.honNote)}</p>`:""}
+  </section>`;
+}
+
+rowsEl.addEventListener("click",e=>{
+  const b=e.target.closest("[data-id]"); if(!b) return;
+  current=b.dataset.id; renderTower(); renderDossier();
+  if(window.innerWidth<=900) dossEl.scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+dossEl.addEventListener("click",e=>{
+  const b=e.target.closest("[data-cls]"); if(!b) return;
+  const card=b.closest(".cls");
+  const open = card.dataset.open==="1";
+  card.dataset.open = open?"0":"1";
+  b.setAttribute("aria-expanded", String(!open));
+});
+
+renderTower();
+renderDossier();
+</script>
